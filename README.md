@@ -62,4 +62,4 @@ ProductMatch AI проверяет, соответствует ли фотогр
 
 5. Открыть в браузере [127.0.0.1:8501](http://127.0.0.1:8501).
 
-В PyCharm можно выбрать интерпретатор из `.venv` и использовать конфигурацию **ProductMatch · Streamlit**. При первом обращении к модели её веса скачиваются с Hugging Face. Для раздела "Примеры" выполнить `python -m scripts.run --profile quick prepare` из корня проекта.
+В PyCharm можно выбрать интерпретатор из `.venv` и использовать конфигурацию **ProductMatch · Streamlit**. При первом обращении к модели её веса скачиваются с Hugging Face. Для раздела "Примеры" выполнить `python -m scripts.run --profile quick prepare` из корня проекта. Для запуска CLIP + LoRA, каскада и расчёта калиброванной вероятности сначала выполнить `python -m scripts.run --profile smoke all`.

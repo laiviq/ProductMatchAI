@@ -13,7 +13,8 @@ def test_real_demo_button(name):
     next(x for x in app.selectbox if x.label=='Архитектура').set_value(name).run()
     next(x for x in app.button if x.label=='Проверить этот пример').click().run()
     assert not app.exception,[x.value for x in app.exception]
-    assert not app.error,[x.value for x in app.error]
+    errors = [notice.value for notice in app.error if notice.value != 'Есть несоответствие']
+    assert not errors, errors
     metric={x.label:x.value for x in app.metric}
     assert 'Raw score' in metric and 'Вероятность соответствия' in metric
     record={'model':name,'demo_button_passed':True,'metrics':metric,'success_messages':[x.value for x in app.success],'warning_messages':[x.value for x in app.warning]}

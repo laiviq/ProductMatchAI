@@ -132,7 +132,9 @@ def train_frozen_head(config: dict) -> dict:
                       "calibration": "Monotonic Platt scaling and threshold selected on validation exclusively",
                       "external_fitting": False, "raw_score": "logistic decision_function, increasing with match",
                       "converged": bool(np.max(classifier[-1].n_iter_) < classifier[-1].max_iter)}
-        joblib.dump(classifier, ROOT / "checkpoints/frozen_head.joblib")
+        checkpoint_path = ROOT / "checkpoints/frozen_head.joblib"
+        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump(classifier, checkpoint_path)
         save_json(ROOT / "checkpoints/frozen_head_definition.json", definition)
         metric = persist("frozen_head", frames, scores, timing, config, native=expit)
         external_path = ROOT / "data/processed/external.csv"

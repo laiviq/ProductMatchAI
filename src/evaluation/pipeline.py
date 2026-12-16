@@ -25,11 +25,13 @@ def persist(name,frames,scores,timing,config,native=None,threshold_override=None
     cal=calibrator or ScoreCalibrator().fit(scores['validation'],frames['validation'].label)
     if threshold_override is not None: cal.threshold=float(threshold_override)
     cal.save(ROOT/f'reports/metrics/{name}_calibration.json')
+    prediction_dir = ROOT / 'reports/predictions'
+    prediction_dir.mkdir(parents=True, exist_ok=True)
     predictions={}
     for split in ('validation','test'):
         frame=frames[split].copy(); frame['raw_score']=scores[split]; frame['probability']=cal.predict(scores[split]); frame['predicted_label']=(frame.probability>=cal.threshold).astype(int)
         if native is not None: frame['native_probability']=native(scores[split])
-        frame.to_csv(ROOT/f'reports/predictions/{name}_{split}.csv',index=False); predictions[split]=frame
+        frame.to_csv(prediction_dir / f'{name}_{split}.csv',index=False); predictions[split]=frame
     test=predictions['test']; metric=compute_metrics(test.label,test.probability,cal.threshold)
     from sklearn.metrics import roc_auc_score,average_precision_score
     metric['raw_score_roc_auc']=float(roc_auc_score(1-test.label,-test.raw_score))
@@ -57,7 +59,9 @@ def baselines(config):
     t=time.perf_counter(); model.decision_function(frames['test'].text); seconds=time.perf_counter()-t
     results.append(persist('text_only',frames,scores,{'parameters':int(model[-1].coef_.size+1),'device':'cpu','latency_ms':seconds/len(frames['test'])*1000,'throughput':len(frames['test'])/seconds,'cold_start_s':fitted,'cached_latency_ms':None},config))
     import joblib
-    joblib.dump(model,ROOT/'checkpoints/text_only.joblib')
+    checkpoint_path = ROOT / 'checkpoints/text_only.joblib'
+    checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, checkpoint_path)
     external_path=ROOT/'data/processed/external.csv'
     if external_path.exists():
         external=pd.read_csv(external_path,keep_default_na=False)

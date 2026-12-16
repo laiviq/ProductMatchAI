@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProductMatch AI — результаты</title>
+<style>body{font-family:Arial,sans-serif;background:#fcfbf8;color:#302f2b;margin:0;padding:40px 5%}header{background:#eeeee5;color:#35372e;padding:36px;border-radius:20px;margin-bottom:24px}h1{font-size:32px;font-weight:400;margin:0}h2{margin-top:42px}p{line-height:1.6}table{border-collapse:collapse;font-size:13px;width:100%;background:white}th,td{text-align:right;padding:10px;border-bottom:1px solid #e3e8f0}th{background:#efeee6}pre{white-space:pre-wrap;background:white;padding:20px;border-radius:12px}.plotly-graph-div{border-radius:16px;margin:22px 0}</style>
+<header>
+<p>Мультимодальные данные · исследовательский проект</p>
+<h1>ProductMatch AI</h1>
+<p>Соответствует ли товар описанию?</p>
+</header>
+<p>Метка 1 означает соответствие. Precision, Recall, F1, PR-AUC, FPR и FNR считают событием несоответствие (исходная метка 0). Пороги и калибровка выбраны на validation; test не использован при обучении и выборе параметров. Доверительные интервалы получены bootstrap по группам изображений.</p>
+<p>Quick-профиль — ограниченный локальный эксперимент. Сгенерированные контрфактуальные негативы опираются на метаданные, которые могут содержать ошибки; требуется ручная проверка перед применением модерации. Это не оценка промышленной готовности.</p>{{report_body}}</html>

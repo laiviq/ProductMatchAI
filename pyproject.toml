@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "productmatch-ai"
+version = "1.0.0"
+description = "Reproducible product image-text matching research"
+requires-python = ">=3.11,<3.13"
+[tool.setuptools.packages.find]
+include = ["src*", "scripts*", "app*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires downloaded pretrained weights"]
+
+[tool.setuptools.package-data]
+"app.components" = ["*.css"]
+"src.evaluation" = ["*.html"]

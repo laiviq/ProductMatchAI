@@ -1,0 +1,45 @@
+profile: quick
+seed: 42
+device: auto
+batch_size: 8
+bootstrap: 200
+models: [clip, siglip, blip, fashion_clip, clip_lora]
+data:
+  products: 480
+  raw_dir: data/raw
+  seed: 42
+  phash_distance: 4
+training:
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  epochs: 3
+  learning_rate: 0.0001
+  batch_size: 8
+  gradient_accumulation_steps: 4
+  early_stopping_patience: 2
+  seed: 42
+  max_train_pairs: null
+  max_validation_pairs: null
+
+calibration:
+  method: monotonic_platt
+  reliability_bins: 10
+  threshold_objective: mismatch_f1
+cascade:
+  routing_bands: [[0.15, 0.85], [0.25, 0.75], [0.35, 0.65], [0.45, 0.55]]
+  blip_margins: [0.05, 0.1, 0.15, 0.2]
+  correct_reward: 1.0
+  error_reward: -2.0
+  manual_reward: 0.15
+  blip_cost: 0.05
+explainability:
+  occlusion_grid: 6
+  blip_cross_attention_layer: 6
+  example_product_id: 12004
+
+frozen_head:
+  batch_size: 8
+  C: 1.0
+  max_iter: 1000
+  seed: 42
